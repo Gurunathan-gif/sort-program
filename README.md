@@ -1,13 +1,16 @@
 # sort-program
 the program which is sort aq number series in asending order using python
-numbers = [34, 1, 9, 5, 22]
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        # Last i elements are already in place
+        for j in range(0, n - i - 1):
+            # Traverse the list from 0 to n-i-1
+            # Swap if the element found is greater than the next element
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j] # Python tuple unpacking for swapping
 
-print(f"Original list: {numbers}")
-
-# Sort in ascending order (default)
-numbers.sort()
-print(f"Sorted in ascending order: {numbers}") # Output: [1, 5, 9, 22, 34]
-
-# Sort in descending order
-numbers.sort(reverse=True)
-print(f"Sorted in descending order: {numbers}") # Output: [34, 22, 9, 5, 1]
+# Example usage:
+my_list = [64, 34, 25, 12, 22, 11, 90]
+bubble_sort(my_list)
+print(f"Sorted list using Bubble Sort: {my_list}") # Output: [11, 12, 22, 25, 34, 64, 90]
